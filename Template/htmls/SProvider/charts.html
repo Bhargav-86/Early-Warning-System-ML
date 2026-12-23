@@ -1,0 +1,79 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-12">
+        <div class="glass-panel text-center mb-4">
+            <h2 class="fw-bold text-gradient mb-3">Cardiac Arrest Prediction Ratio Analysis</h2>
+            <p class="text-muted">Interactive visual analysis of prediction distributions.</p>
+            
+            <div class="btn-group mt-3" role="group">
+                <a href="{% url 'charts' 'pie' %}" class="btn {% if chart_type == 'pie' %}btn-premium{% else %}btn-outline-primary{% endif %} px-4">Pie Chart</a>
+                <a href="{% url 'charts' 'line' %}" class="btn {% if chart_type == 'line' %}btn-premium{% else %}btn-outline-primary{% endif %} px-4">Line Chart</a>
+                <a href="{% url 'charts' 'spline' %}" class="btn {% if chart_type == 'spline' %}btn-premium{% else %}btn-outline-primary{% endif %} px-4">Spline Chart</a>
+            </div>
+        </div>
+
+        <div class="glass-panel p-4 reveal-up" style="min-height: 500px; position: relative;">
+            <div id="chartContainer" style="height: 450px; width: 100%; border-radius: 15px; overflow: hidden;"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+<script>
+window.onload = function() {
+    var chart = new CanvasJS.Chart("chartContainer", {
+        animationEnabled: true,
+        backgroundColor: "transparent",
+        theme: "light2",
+        title: {
+            text: "Prediction Ratio Distribution",
+            fontFamily: "Outfit, sans-serif",
+            fontWeight: "bold",
+            fontColor: "#2c3e50"
+        },
+        axisX: {
+            labelFontFamily: "Inter, sans-serif",
+            labelFontColor: "#343a40",
+            gridThickness: 0,
+            tickColor: "transparent"
+        },
+        axisY: {
+            labelFontFamily: "Inter, sans-serif",
+            labelFontColor: "#343a40",
+            gridColor: "rgba(0,0,0,0.05)",
+            tickColor: "transparent"
+        },
+        data: [{
+            {% if chart_type == "line" %}
+            type: "line",
+            lineColor: "#39FF14",
+            markerColor: "#00ffff",
+            lineThickness: 4,
+            markerSize: 15,
+            {% elif chart_type == "pie" %}
+            type: "pie",
+            {% elif chart_type == "spline" %}
+            type: "spline",
+            lineColor: "#39FF14",
+            markerColor: "#00ffff",
+            lineThickness: 4,
+            markerSize: 15,
+            {% endif %}
+            startAngle: 240,
+            yValueFormatString: "##0.00\"%\"",
+            indexLabel: "{label} {y}",
+            indexLabelFontFamily: "Inter, sans-serif",
+            indexLabelFontColor: "#34495e",
+            dataPoints: [
+                {% for o in form %}
+                { y: {{ o.dcount }}, label: "{{ o.names }}" },
+                {% endfor %}
+            ]
+        }]
+    });
+    chart.render();
+}
+</script>
+{% endblock %}

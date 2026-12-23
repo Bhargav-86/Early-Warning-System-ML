@@ -1,0 +1,60 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-10">
+        <div class="glass-panel text-center mb-5">
+            <h2 class="fw-bold text-gradient mb-3">Prediction Analytics Ratio</h2>
+            <p class="text-muted">A statistical distribution of positive vs. negative cardiac arrest predictions across all datasets.</p>
+        </div>
+
+        <div class="glass-panel p-4 p-md-5">
+            <form role="form" method="POST">
+                {% csrf_token %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-uppercase text-muted small fw-bold border-bottom-0 ps-4">Prediction Class</th>
+                                <th class="text-uppercase text-muted small fw-bold border-bottom-0 text-end pe-4">Probability Distribution Ratio (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for object in objs %}
+                            <tr>
+                                <td class="border-light ps-4 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 rounded p-2 me-3">
+                                            <i class="bi bi-pie-chart text-primary"></i>
+                                        </div>
+                                        <span class="fw-bold text-dark">{{ object.names }}</span>
+                                    </div>
+                                </td>
+                                <td class="border-light text-end pe-4 py-3">
+                                    <div class="d-flex align-items-center justify-content-end">
+                                        <div class="progress flex-grow-1 me-3" style="height: 10px; max-width: 150px;">
+                                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-gradient" role="progressbar" style="width: {{ object.ratio }}%" aria-valuenow="{{ object.ratio }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <span class="badge bg-dark bg-opacity-10 text-dark rounded-pill px-3 py-2 fw-bold fs-6">
+                                            {{ object.ratio }}%
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if not objs %}
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox text-muted display-1 opacity-25"></i>
+                    <p class="text-muted mt-3">No predictions found to calculate ratios.</p>
+                </div>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

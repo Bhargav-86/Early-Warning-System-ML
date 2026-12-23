@@ -1,0 +1,59 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-10">
+        <div class="glass-panel text-center mb-5">
+            <h2 class="fw-bold text-gradient mb-3">Trained & Tested Datasets</h2>
+            <p class="text-muted">Review the latest model accuracy ratios for our predictive ensemble.</p>
+        </div>
+
+        <div class="glass-panel p-4 p-md-5">
+            <form role="form" method="POST">
+                {% csrf_token %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-uppercase text-muted small fw-bold border-bottom-0 ps-4">Model Architecture</th>
+                                <th class="text-uppercase text-muted small fw-bold border-bottom-0 text-end pe-4">Validation Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for object in objs %}
+                            <tr>
+                                <td class="border-light ps-4 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 rounded p-2 me-3">
+                                            <i class="bi bi-cpu text-primary"></i>
+                                        </div>
+                                        <span class="fw-bold text-dark">{{ object.names }}</span>
+                                    </div>
+                                </td>
+                                <td class="border-light text-end pe-4 py-3">
+                                    <span class="badge bg-success bg-opacity-25 text-success rounded-pill px-3 py-2 fw-bold fs-6">
+                                        {{ object.ratio }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if not objs %}
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox text-muted display-1 opacity-25"></i>
+                    <p class="text-muted mt-3">No trained models found. Please train models first.</p>
+                </div>
+                {% endif %}
+                
+                <div class="d-flex justify-content-center mt-5">
+                    <button type="submit" name="submit" class="btn btn-premium px-5 rounded-pill">Execute Training Pipeline <i class="bi bi-play-fill ms-2"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

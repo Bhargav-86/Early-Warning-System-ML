@@ -1,0 +1,367 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>About | Advanced ML Platform</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <style>
+        /* Specific About Page Premium Components */
+        .glass-card-premium {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            background: rgba(255,255,255,0.18);
+            box-shadow: 0 8px 32px rgba(31,38,135,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .glass-card-premium:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(31,38,135,0.3);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .glass-card-premium::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.75s ease;
+        }
+
+        .glass-card-premium:hover::before {
+            left: 200%;
+        }
+
+        .tech-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .arch-node {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #212529; /* Explicit dark text for white background */
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .arch-node:hover {
+            border-color: var(--soft-royal-blue);
+            transform: scale(1.05);
+        }
+
+        .arch-connector {
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-gradient);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .arch-connector::after {
+            content: '';
+            position: absolute;
+            right: -2px;
+            top: -4px;
+            border-top: 5.5px solid transparent;
+            border-bottom: 5.5px solid transparent;
+            border-left: 8px solid var(--mint-green);
+        }
+
+        .gradient-text-alt {
+            background: linear-gradient(135deg, #F6D365, #FDA085);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cinematic Neural Landscape Canvas -->
+    <canvas id="neural-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-transparent transition-all py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient font-outfit" href="{% url 'login' %}">
+                <i class="bi bi-bezier2 me-2"></i>Nexus
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="{% url 'login' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active px-3" href="{% url 'about' %}">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="{% url 'Register1' %}">Register</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-premium px-4 rounded-pill" href="{% url 'serviceproviderlogin' %}">Admin Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: Project Introduction -->
+    <section class="hero-section text-center text-lg-start position-relative d-flex align-items-center" style="min-height: 80vh;">
+        <div class="container pt-5 mt-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 reveal-up">
+                    <div class="badge bg-light text-primary px-3 py-2 rounded-pill mb-4 glass-card d-inline-block shadow-sm">
+                        <i class="bi bi-info-circle text-info me-1"></i> About The Platform
+                    </div>
+                    <h1 class="fw-bold font-outfit mb-4 display-4" style="line-height: 1.2;">
+                        Pioneering <span class="text-gradient">Predictive Intelligence</span> in Healthcare
+                    </h1>
+                    <p class="lead text-secondary mb-4 fs-5" style="max-width: 550px;">
+                        A state-of-the-art enterprise solution leveraging statistical models for the early detection of cardiac arrest in intensive care environments.
+                    </p>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0 text-center position-relative">
+                    <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 pulse-glow" style="border-radius: 50%; z-index: 0; opacity: 0.5;"></div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/2043/2043058.png" alt="AI Brain" class="img-fluid float-slow position-relative" style="max-width: 350px; z-index: 1; filter: drop-shadow(0 20px 30px rgba(127,127,213,0.3));">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Project Architecture Visualization -->
+    <section class="py-5 my-5 position-relative z-index-1">
+        <div class="container">
+            <div class="text-center mb-5 reveal-up">
+                <h2 class="font-outfit fw-bold display-5">System <span class="gradient-text-alt">Architecture</span></h2>
+                <p class="text-muted fs-5">End-to-end data pipeline processing and analytics.</p>
+            </div>
+            
+            <div class="glass-panel-deep p-5 overflow-hidden">
+                <div class="row g-4 align-items-center justify-content-center text-center stagger-container d-none d-lg-flex">
+                    <!-- Desktop Flow Diagram -->
+                    <div class="col-auto position-relative">
+                        <div class="arch-node float-fast">
+                            <i class="bi bi-cloud-upload text-primary fs-2 mb-2"></i>
+                            <h6 class="fw-bold m-0">Dataset Upload</h6>
+                        </div>
+                        <div class="arch-connector"></div>
+                    </div>
+                    <div class="col-auto position-relative ms-5">
+                        <div class="arch-node float-slow" style="animation-delay: 0.5s;">
+                            <i class="bi bi-funnel text-warning fs-2 mb-2"></i>
+                            <h6 class="fw-bold m-0">Preprocessing</h6>
+                        </div>
+                        <div class="arch-connector"></div>
+                    </div>
+                    <div class="col-auto position-relative ms-5">
+                        <div class="arch-node float-fast" style="animation-delay: 1s;">
+                            <i class="bi bi-cpu text-danger fs-2 mb-2"></i>
+                            <h6 class="fw-bold m-0">Model Engine</h6>
+                        </div>
+                        <div class="arch-connector"></div>
+                    </div>
+                    <div class="col-auto ms-5">
+                        <div class="arch-node float-slow" style="animation-delay: 1.5s;">
+                            <i class="bi bi-pie-chart text-success fs-2 mb-2"></i>
+                            <h6 class="fw-bold m-0">Visualization</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Flow Diagram (Vertical) -->
+                <div class="d-flex flex-column align-items-center d-lg-none stagger-container gap-4">
+                    <div class="arch-node w-75"><i class="bi bi-cloud-upload text-primary fs-2 me-2"></i> Dataset Upload</div>
+                    <i class="bi bi-arrow-down fs-3 text-muted"></i>
+                    <div class="arch-node w-75"><i class="bi bi-funnel text-warning fs-2 me-2"></i> Preprocessing</div>
+                    <i class="bi bi-arrow-down fs-3 text-muted"></i>
+                    <div class="arch-node w-75"><i class="bi bi-cpu text-danger fs-2 me-2"></i> Model Engine</div>
+                    <i class="bi bi-arrow-down fs-3 text-muted"></i>
+                    <div class="arch-node w-75"><i class="bi bi-pie-chart text-success fs-2 me-2"></i> Visualization</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Technologies Used -->
+    <section class="py-5 bg-white bg-opacity-50">
+        <div class="container py-4">
+            <div class="text-center mb-5 reveal-up">
+                <h2 class="font-outfit fw-bold text-gradient display-5">Enterprise Tech Stack</h2>
+                <p class="text-muted">Built upon robust, production-ready frameworks and libraries.</p>
+            </div>
+            
+            <div class="row g-4 stagger-container justify-content-center">
+                <!-- Tech Card 1 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="glass-card-premium p-4 h-100">
+                        <div class="tech-icon-wrapper"><i class="bi bi-filetype-py"></i></div>
+                        <h5 class="fw-bold font-outfit text-dark">Python 3.11</h5>
+                        <p class="text-muted small mb-0">Core intelligence language powering our machine learning logic and data processing.</p>
+                    </div>
+                </div>
+                <!-- Tech Card 2 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="glass-card-premium p-4 h-100" style="animation-delay: 0.2s;">
+                        <div class="tech-icon-wrapper" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"><i class="bi bi-layout-text-window"></i></div>
+                        <h5 class="fw-bold font-outfit text-dark">Django 4.2</h5>
+                        <p class="text-muted small mb-0">High-level web framework providing secure authentication and robust MVC architecture.</p>
+                    </div>
+                </div>
+                <!-- Tech Card 3 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="glass-card-premium p-4 h-100" style="animation-delay: 0.4s;">
+                        <div class="tech-icon-wrapper" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"><i class="bi bi-database"></i></div>
+                        <h5 class="fw-bold font-outfit text-dark">MySQL 8.0</h5>
+                        <p class="text-muted small mb-0">Enterprise-grade relational database ensuring strict transactional data integrity.</p>
+                    </div>
+                </div>
+                <!-- Tech Card 4 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="glass-card-premium p-4 h-100" style="animation-delay: 0.6s;">
+                        <div class="tech-icon-wrapper" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);"><i class="bi bi-diagram-3"></i></div>
+                        <h5 class="fw-bold font-outfit text-dark">Scikit-Learn</h5>
+                        <p class="text-muted small mb-0">Advanced ML models including Random Forests, SVMs, and Neural Networks.</p>
+                    </div>
+                </div>
+                <!-- Tech Card 5 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="glass-card-premium p-4 h-100" style="animation-delay: 0.1s;">
+                        <div class="tech-icon-wrapper" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);"><i class="bi bi-bootstrap"></i></div>
+                        <h5 class="fw-bold font-outfit text-dark">Bootstrap 5.3</h5>
+                        <p class="text-muted small mb-0">Modern CSS framework providing responsive grid layouts and robust components.</p>
+                    </div>
+                </div>
+                <!-- Tech Card 6 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="glass-card-premium p-4 h-100" style="animation-delay: 0.3s;">
+                        <div class="tech-icon-wrapper" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);"><i class="bi bi-badge-3d"></i></div>
+                        <h5 class="fw-bold font-outfit text-dark">Three.js & GSAP</h5>
+                        <p class="text-muted small mb-0">Cinematic visual system powering our interactive 3D elements and smooth animations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: System Features Showcase -->
+    <section class="py-5 my-5 position-relative">
+        <div class="container">
+            <div class="text-center mb-5 reveal-up">
+                <h2 class="font-outfit fw-bold display-5">Core Capabilities</h2>
+                <p class="text-muted fs-5">What makes our platform enterprise-ready.</p>
+            </div>
+            
+            <div class="row g-4 stagger-container">
+                <div class="col-md-4">
+                    <div class="glass-panel p-4 text-center h-100 float-slow border-top border-primary border-3">
+                        <i class="bi bi-shield-lock display-4 text-primary mb-3"></i>
+                        <h4 class="fw-bold font-outfit text-white">Secure Auth</h4>
+                        <p class="text-white-50 small">Encrypted role-based access control separating remote users from service providers.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-panel p-4 text-center h-100 float-fast border-top border-warning border-3" style="animation-delay: 1s;">
+                        <i class="bi bi-graph-up-arrow display-4 text-warning mb-3"></i>
+                        <h4 class="fw-bold font-outfit text-white">Statistical Modeling</h4>
+                        <p class="text-white-50 small">Voting classifier ensemble combining multiple algorithms for superior accuracy.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-panel p-4 text-center h-100 float-slow border-top border-success border-3" style="animation-delay: 2s;">
+                        <i class="bi bi-bar-chart-steps display-4 text-success mb-3"></i>
+                        <h4 class="fw-bold font-outfit text-white">Analysis Reports</h4>
+                        <p class="text-white-50 small">Comprehensive dynamic reporting and visual metrics for immediate decision making.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="premium-footer pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row gy-4 mb-5">
+                <div class="col-lg-5">
+                    <h4 class="fw-bold text-gradient font-outfit mb-4"><i class="bi bi-bezier2 me-2"></i>Nexus AI</h4>
+                    <p class="text-white-50 small pe-lg-5">A production-ready enterprise research platform dedicated to the early detection of critical conditions using advanced statistical learning models.</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-4 text-white text-uppercase">Platform Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="{% url 'login' %}" class="text-white-50 text-decoration-none hover-primary">Home Dashboard</a></li>
+                        <li class="mb-2"><a href="{% url 'about' %}" class="text-white-50 text-decoration-none hover-primary">About Platform</a></li>
+                        <li class="mb-2"><a href="{% url 'Register1' %}" class="text-white-50 text-decoration-none hover-primary">User Registration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="fw-bold mb-4 text-white text-uppercase">Connect</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="social-icon text-dark"><i class="bi bi-github"></i></a>
+                        <a href="#" class="social-icon text-dark"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-icon text-dark"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="opacity-10">
+            <div class="text-center text-muted small mt-4">
+                &copy; 2026 Nexus AI Statistical Analysis Platform. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <!-- Three.js Postprocessing Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/neural_landscape.js' %}"></script>
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 text-center" style="position: fixed; bottom: 0; width: 100%; z-index: 10; background: rgba(10, 15, 25, 0.7); backdrop-filter: blur(10px); border-top: 1px solid rgba(57, 255, 20, 0.2);">
+        <div class="container">
+            <span class="text-white-50 small font-inter" style="letter-spacing: 0.5px;">
+                &copy; 2026 All Rights Reserved <span style="color: #39FF14; font-weight: bold; letter-spacing: 1px;">MANC INFOTECH</span>
+            </span>
+        </div>
+    </footer>
+
+</body>
+</html>

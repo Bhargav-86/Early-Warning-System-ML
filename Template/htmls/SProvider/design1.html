@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .sidebar {
+            width: 80px;
+            height: calc(100vh - 40px);
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            bottom: 20px;
+            background: rgba(10, 15, 25, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow-x: hidden;
+            overflow-y: auto;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar:hover {
+            width: 280px;
+        }
+        .main-content {
+            margin-left: 120px;
+            padding: 2rem;
+            min-height: 100vh;
+            background: rgba(248, 249, 250, 0.5);
+            backdrop-filter: blur(5px);
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @media (min-width: 992px) {
+            .sidebar:hover ~ .main-content {
+                margin-left: 320px;
+            }
+        }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .sidebar-link i {
+            font-size: 1.3rem;
+            min-width: 30px;
+            display: flex;
+            justify-content: center;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        .sidebar-link .nav-text {
+            margin-left: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: none;
+        }
+        .sidebar:hover .sidebar-link .nav-text {
+            display: inline-block;
+            opacity: 1;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background: linear-gradient(135deg, rgba(57,255,20,0.2) 0%, rgba(0,255,255,0.2) 100%);
+            color: #fff;
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            box-shadow: 0 4px 15px rgba(57, 255, 20, 0.2);
+        }
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+        .sidebar-header i {
+            font-size: 1.8rem;
+            min-width: 50px;
+            text-align: center;
+            color: #39FF14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+        .sidebar-header .nav-text {
+            margin-left: 5px;
+            opacity: 0;
+            display: none;
+            transition: opacity 0.3s ease;
+        }
+        .sidebar:hover .sidebar-header .nav-text {
+            display: inline-block;
+            opacity: 1;
+        }
+        .logout-btn:hover {
+            background: #dc3545 !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cinematic Neural Landscape Canvas -->
+    <canvas id="neural-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;"></canvas>
+
+    <!-- Sidebar -->
+    <div class="sidebar p-2 shadow-sm">
+        <a href="#" class="sidebar-header text-decoration-none">
+            <i class="bi bi-shield-lock-fill"></i>
+            <span class="fs-4 fw-bold text-gradient font-outfit nav-text">Admin</span>
+        </a>
+        <hr class="mx-2">
+        <div class="nav flex-column mb-auto mt-2 px-1">
+            <a href="{% url 'upload_dataset' %}" class="sidebar-link">
+                <i class="bi bi-cloud-arrow-up-fill"></i>
+                <span class="nav-text">Upload Dataset</span>
+            </a>
+            <a href="{% url 'train_model' %}" class="sidebar-link">
+                <i class="bi bi-database-fill-gear"></i>
+                <span class="nav-text">Train & Test Datasets</span>
+            </a>
+            <a href="{% url 'likeschart' 'bar' %}" class="sidebar-link">
+                <i class="bi bi-bar-chart-fill"></i>
+                <span class="nav-text">Accuracy Bar Chart</span>
+            </a>
+            <a href="{% url 'charts1' 'line' %}" class="sidebar-link">
+                <i class="bi bi-graph-up"></i>
+                <span class="nav-text">Accuracy Line Results</span>
+            </a>
+            <a href="{% url 'View_Prediction_Of_Cardiac_Arrest_Type' %}" class="sidebar-link">
+                <i class="bi bi-eye-fill"></i>
+                <span class="nav-text">View Predictions</span>
+            </a>
+            <a href="{% url 'View_Prediction_Of_Cardiac_Arrest_Type_Ratio' %}" class="sidebar-link">
+                <i class="bi bi-pie-chart-fill"></i>
+                <span class="nav-text">Prediction Ratio</span>
+            </a>
+            <a href="{% url 'Download_Predicted_DataSets' %}" class="sidebar-link">
+                <i class="bi bi-cloud-arrow-down-fill"></i>
+                <span class="nav-text">Download Datasets</span>
+            </a>
+            <a href="{% url 'charts' 'line' %}" class="sidebar-link">
+                <i class="bi bi-activity"></i>
+                <span class="nav-text">Predicted Ratio Results</span>
+            </a>
+            <a href="{% url 'View_Remote_Users' %}" class="sidebar-link">
+                <i class="bi bi-people-fill"></i>
+                <span class="nav-text">All Remote Users</span>
+            </a>
+        </div>
+        <hr class="mx-2">
+        <div class="mt-auto mb-2 px-1">
+            <a href="{% url 'login' %}" class="sidebar-link text-danger logout-btn">
+                <i class="bi bi-box-arrow-right"></i>
+                <span class="nav-text">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container-fluid reveal-up">
+            {% block researchblock %}
+            {% endblock %}
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <!-- Three.js Postprocessing Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/neural_landscape.js' %}"></script>
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 text-center" style="position: fixed; bottom: 0; width: 100%; z-index: 10; background: rgba(10, 15, 25, 0.7); backdrop-filter: blur(10px); border-top: 1px solid rgba(57, 255, 20, 0.2);">
+        <div class="container">
+            <span class="text-white-50 small font-inter" style="letter-spacing: 0.5px;">
+                &copy; 2026 All Rights Reserved <span style="color: #39FF14; font-weight: bold; letter-spacing: 1px;">MANC INFOTECH</span>
+            </span>
+        </div>
+    </footer>
+
+</body>
+</html>

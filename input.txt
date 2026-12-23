@@ -1,0 +1,26 @@
+# DATA DICTIONARY / DESCRIPTIONS OF THE INPUTS
+
+Fid: Feature ID / Identifier string (used to uniquely identify the patient/session data).
+Age: The age of the patient.
+Sex: Gender of the patient (M = Male, F = Female).
+ChestPainType: TA (Typical Angina), ATA (Atypical Angina), NAP (Non-Anginal Pain), ASY (Asymptomatic).
+RestingBP: Resting blood pressure in mm/Hg on admission.
+RestingECG: Normal, ST (ST-T wave abnormality), or LVH (probable left ventricular hypertrophy).
+MaxHR: Maximum heart rate achieved during exercise.
+ExerciseAngina: Exercise-induced angina (Y = Yes, N = No).
+Oldpeak: ST depression induced by exercise relative to rest (numeric value).
+ST_Slope: The slope of the peak exercise ST segment (Up, Flat, or Down).
+slp: The slope value (often an integer representation 0, 1, or 2 relating to the ST segment).
+caa: Number of major blood vessels (0-3) colored by flourosopy.
+thall: Thallium stress test result (typically 1 = normal; 2 = fixed defect; 3 = reversable defect).
+
+==================================================
+
+# Sample Inputs for Cardiac Arrest Prediction
+# Format: [Fid, Age, Sex, ChestPainType, RestingBP, RestingECG, MaxHR, ExerciseAngina, Oldpeak, ST_Slope, slp, caa, thall]
+
+Sample 1 (Safe): 192.229.163.180-10.42.0.42-443-35305-6, 40, M, ATA, 140, Normal, 172, N, 0, Up, 1, 0, 1
+Sample 2 (Risk): 203.205.179.172-10.42.0.151-80-44515-6, 49, F, NAP, 160, Normal, 156, N, 1, Flat, 0, 0, 2
+Sample 3 (Safe): 10.42.0.211-123.125.115.164-59145-443-6, 37, M, ATA, 130, ST, 98, N, 0, Up, 2, 1, 1
+Sample 4 (Risk): 182.22.120.252-10.42.0.151-443-43863-6, 48, F, ASY, 138, Normal, 108, Y, 1.5, Flat, 2, 0, 2
+Sample 5 (Safe): 172.217.7.227-10.42.0.151-443-40198-6, 54, M, NAP, 150, Normal, 122, N, 0, Up, 2, 0, 2
